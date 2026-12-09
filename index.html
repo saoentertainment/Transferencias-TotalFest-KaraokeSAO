@@ -50,7 +50,6 @@
             margin-bottom: 15px;
         }
 
-        /* Ajusta el tamaño de tus logos aquí */
         .logos img {
             max-height: 80px;
             width: auto;
@@ -178,18 +177,12 @@
             max-width: 400px;
             line-height: 1.5;
         }
-
-        .footer a {
-            color: var(--accent-blue);
-            text-decoration: none;
-        }
     </style>
 </head>
 <body>
 
     <div class="header">
         <div class="logos">
-            <!-- Asegúrate de renombrar tus imágenes exactamente así: -->
             <img src="totalfest.png" alt="Total Fest Logo">
             <img src="karaokesao.png" alt="Karaoke SAO Logo">
         </div>
@@ -235,7 +228,7 @@
             <div class="data-row">
                 <div class="data-info">
                     <span class="data-label">Beneficiario</span>
-                    <span class="data-value" id="bbva-nombre">Luis Javier Lopez Gonzalez</span>
+                    <span class="data-value" id="bbva-nombre">Luis Javier López González</span>
                 </div>
                 <button class="copy-btn" onclick="copyToClipboard('bbva-nombre', this)">Copiar</button>
             </div>
@@ -251,7 +244,7 @@
             <div class="data-row">
                 <div class="data-info">
                     <span class="data-label">Número de Cuenta</span>
-                    <span class="data-value" id="bbva-cuenta">1597715954</span>
+                    <span class="data-value" id="bbva-cuenta">159 771 5954</span>
                 </div>
                 <button class="copy-btn" onclick="copyToClipboard('bbva-cuenta', this)">Copiar</button>
             </div>
@@ -259,7 +252,7 @@
             <div class="data-row">
                 <div class="data-info">
                     <span class="data-label">Tarjeta de Débito</span>
-                    <span class="data-value" id="bbva-tarjeta">8944</span>
+                    <span class="data-value" id="bbva-tarjeta">4152 3144 4748 8944</span>
                 </div>
                 <button class="copy-btn" onclick="copyToClipboard('bbva-tarjeta', this)">Copiar</button>
             </div>
@@ -275,7 +268,7 @@
     <script>
         // Función para copiar al portapapeles
         function copyToClipboard(elementId, btnElement) {
-            // Obtenemos el texto, quitamos espacios para evitar errores en apps bancarias
+            // Obtenemos el texto y quitamos TODOS los espacios para evitar errores en apps bancarias
             const textToCopy = document.getElementById(elementId).innerText.replace(/\s+/g, '');
             
             navigator.clipboard.writeText(textToCopy).then(() => {
