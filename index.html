@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos de Transferencia | Total Fest & Karaoke SAO</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --accent-blue: #00f3ff;
+            --accent-pink: #ff00a0;
+            --border-color: #30363d;
+            --btn-bg: #21262d;
+            --btn-hover: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: radial-gradient(circle at 50% 0%, #1a1f2b 0%, var(--bg-color) 70%);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        /* Ajusta el tamaño de tus logos aquí */
+        .logos img {
+            max-height: 80px;
+            width: auto;
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            text-align: center;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+        }
+
+        .bank-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .data-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-value {
+            font-size: 16px;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background-color: var(--btn-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 85px;
+            justify-content: center;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--btn-hover);
+            border-color: var(--accent-blue);
+        }
+
+        .copy-btn.copied {
+            background-color: #238636;
+            border-color: #2ea043;
+            color: white;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            max-width: 400px;
+            line-height: 1.5;
+        }
+
+        .footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logos">
+            <!-- Asegúrate de renombrar tus imágenes exactamente así: -->
+            <img src="totalfest.png" alt="Total Fest Logo">
+            <img src="karaokesao.png" alt="Karaoke SAO Logo">
+        </div>
+        <h1>Datos para Transferencia</h1>
+        <p class="subtitle">Haz clic en "Copiar" y pega los datos directamente en tu aplicación bancaria.</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- TARJETA 1: MERCADO PAGO -->
+        <div class="card">
+            <div class="bank-name">💙 Mercado Pago</div>
+            
+            <div class="data-row">
+                <div class="data-info">
+                    <span class="data-label">Beneficiario</span>
+                    <span class="data-value" id="mp-nombre">Luis Javier López González</span>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('mp-nombre', this)">Copiar</button>
+            </div>
+
+            <div class="data-row">
+                <div class="data-info">
+                    <span class="data-label">CLABE Interbancaria</span>
+                    <span class="data-value" id="mp-clabe">722969010161414588</span>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('mp-clabe', this)">Copiar</button>
+            </div>
+            
+            <div class="data-row">
+                <div class="data-info">
+                    <span class="data-label">Institución</span>
+                    <span class="data-value" id="mp-inst">Mercado Pago W</span>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('mp-inst', this)">Copiar</button>
+            </div>
+        </div>
+
+        <!-- TARJETA 2: BBVA -->
+        <div class="card">
+            <div class="bank-name">🔵 BBVA</div>
+            
+            <div class="data-row">
+                <div class="data-info">
+                    <span class="data-label">Beneficiario</span>
+                    <span class="data-value" id="bbva-nombre">Luis Javier Lopez Gonzalez</span>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('bbva-nombre', this)">Copiar</button>
+            </div>
+
+            <div class="data-row">
+                <div class="data-info">
+                    <span class="data-label">CLABE Interbancaria</span>
+                    <span class="data-value" id="bbva-clabe">012180015977159547</span>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('bbva-clabe', this)">Copiar</button>
+            </div>
+
+            <div class="data-row">
+                <div class="data-info">
+                    <span class="data-label">Número de Cuenta</span>
+                    <span class="data-value" id="bbva-cuenta">1597715954</span>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('bbva-cuenta', this)">Copiar</button>
+            </div>
+
+            <div class="data-row">
+                <div class="data-info">
+                    <span class="data-label">Tarjeta de Débito</span>
+                    <span class="data-value" id="bbva-tarjeta">8944</span>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('bbva-tarjeta', this)">Copiar</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>BBVA únicamente emite la información correspondiente a tu cuenta. El uso y fin al que se destine, así como las posibles alteraciones, son responsabilidad del cliente y de las personas con quienes se comparta.</p>
+        <p style="margin-top: 10px;">© <span id="year"></span> Total Fest & Karaoke SAO</p>
+    </div>
+
+    <script>
+        // Función para copiar al portapapeles
+        function copyToClipboard(elementId, btnElement) {
+            // Obtenemos el texto, quitamos espacios para evitar errores en apps bancarias
+            const textToCopy = document.getElementById(elementId).innerText.replace(/\s+/g, '');
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                // Cambiar el texto del botón temporalmente
+                const originalText = btnElement.innerText;
+                btnElement.innerText = "¡Copiado!";
+                btnElement.classList.add('copied');
+                
+                // Restaurar después de 2 segundos
+                setTimeout(() => {
+                    btnElement.innerText = originalText;
+                    btnElement.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+                alert('No se pudo copiar. Por favor selecciona el texto manualmente.');
+            });
+        }
+
+        // Actualizar el año automáticamente
+        document.getElementById('year').innerText = new Date().getFullYear();
+    </script>
+</body>
+</html>
